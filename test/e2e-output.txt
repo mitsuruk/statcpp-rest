@@ -1,0 +1,26 @@
+=== statcpp-rest E2E Tests (port: 18080) ===
+
+Starting server...
+[2026-03-04 12:02:40] [INFO] statcpp-rest v0.1.0
+[2026-03-04 12:02:40] [INFO] Listening on http://127.0.0.1:18080
+Server is ready (PID: 57988)
+
+PASS: GET /health
+PASS: GET / (API info)
+PASS: POST /api/desc/mean
+PASS: POST /api/test/t (one-sample)
+PASS: POST /api/corr/pearson
+PASS: POST /api/ci/mean
+PASS: POST /api/effect/cohens-d
+PASS: POST /api/reg/simple
+PASS: POST /api/anova/oneway
+PASS: POST /api/multiple/bonferroni
+PASS: Malformed JSON → 400
+PASS: Unknown endpoint → 404
+PASS: Empty data → 400
+
+=== Results: 13 passed, 0 failed ===
+
+Stopping server (PID: 57988)...
+[2026-03-04 12:02:40] [INFO] Server stopped.
+Server stopped.

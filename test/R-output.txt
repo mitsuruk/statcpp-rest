@@ -1,0 +1,40 @@
+=== statcpp-rest R Validation (port: 18080) ===
+
+Starting server...
+[2026-03-04 12:03:24] [INFO] statcpp-rest v0.1.0
+[2026-03-04 12:03:24] [INFO] Listening on http://127.0.0.1:18080
+Server is ready (PID: 58161)
+
+Running R validation tests...
+
+Warning message:
+package ‘httr2’ was built under R version 4.4.3 
+Server is running on port 18080
+Warning message:
+package ‘testthat’ was built under R version 4.4.3 
+anova: ......................
+ci: ...................
+corr: ........
+desc: W.................................................................................
+effect: ..........
+multiple: ........
+reg: ............................
+test: .............................................................
+
+══ Warnings ════════════════════════════════════════════════════════════════════
+1. (code run outside of `test_that()`) ('test-desc.R:6:1') - package ‘e1071’ was built under R version 4.4.3
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+
+=== R Validation Summary ===
+Total:    237
+Passed:   237
+Failed:   0
+Skipped:  0
+Warnings: 0
+
+=== R Validation: ALL PASSED ===
+
+Stopping server (PID: 58161)...
+[2026-03-04 12:03:26] [INFO] Server stopped.
+Server stopped.

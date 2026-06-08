@@ -1,0 +1,44 @@
+site_name: statcpp-rest
+site_description: REST API server providing 62 statistical endpoints, powered by the statcpp C++17 library
+site_url: https://mitsuruk.github.io/statcpp-rest/
+
+theme:
+  name: material
+  palette:
+    scheme: default
+    primary: orange
+    accent: orange
+  features:
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - English:
+      - API Reference: API_REFERENCE.md
+      - Endpoints:
+          - Descriptive Statistics: api/desc.md
+          - Hypothesis Tests: api/test.md
+          - Correlation: api/corr.md
+          - Confidence Intervals: api/ci.md
+          - Effect Sizes: api/effect.md
+          - Regression: api/reg.md
+          - ANOVA: api/anova.md
+          - Multiple Testing: api/multiple.md
+  - 日本語:
+      - API リファレンス: API_REFERENCE-ja.md
+      - エンドポイント:
+          - 記述統計: api/desc-ja.md
+          - 仮説検定: api/test-ja.md
+          - 相関: api/corr-ja.md
+          - 信頼区間: api/ci-ja.md
+          - 効果量: api/effect-ja.md
+          - 回帰分析: api/reg-ja.md
+          - 分散分析: api/anova-ja.md
+          - 多重検定補正: api/multiple-ja.md
+
+markdown_extensions:
+  - tables
+  - fenced_code
+  - codehilite

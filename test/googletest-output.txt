@@ -1,0 +1,459 @@
+Running main() from gmock_main.cc
+[==========] Running 195 tests from 21 test suites.
+[----------] Global test environment set-up.
+[----------] 4 tests from AnovaRouteHelperTest
+[ RUN      ] AnovaRouteHelperTest.AnovaRowToJson
+[       OK ] AnovaRouteHelperTest.AnovaRowToJson (0 ms)
+[ RUN      ] AnovaRouteHelperTest.AnovaResultToJson
+[       OK ] AnovaRouteHelperTest.AnovaResultToJson (0 ms)
+[ RUN      ] AnovaRouteHelperTest.PosthocResultToJson
+[       OK ] AnovaRouteHelperTest.PosthocResultToJson (5 ms)
+[ RUN      ] AnovaRouteHelperTest.ExtractAnovaGroups
+[       OK ] AnovaRouteHelperTest.ExtractAnovaGroups (0 ms)
+[----------] 4 tests from AnovaRouteHelperTest (5 ms total)
+
+[----------] 10 tests from AnovaRouteTest
+[ RUN      ] AnovaRouteTest.OnewaySignificant
+[       OK ] AnovaRouteTest.OnewaySignificant (0 ms)
+[ RUN      ] AnovaRouteTest.OnewaySSDecomposition
+[       OK ] AnovaRouteTest.OnewaySSDecomposition (0 ms)
+[ RUN      ] AnovaRouteTest.OnewayNoSignificance
+[       OK ] AnovaRouteTest.OnewayNoSignificance (0 ms)
+[ RUN      ] AnovaRouteTest.TukeyHSD
+[       OK ] AnovaRouteTest.TukeyHSD (6 ms)
+[ RUN      ] AnovaRouteTest.TukeyAlpha
+[       OK ] AnovaRouteTest.TukeyAlpha (4 ms)
+[ RUN      ] AnovaRouteTest.GroupMeansOrder
+[       OK ] AnovaRouteTest.GroupMeansOrder (0 ms)
+[ RUN      ] AnovaRouteTest.MissingGroups
+[       OK ] AnovaRouteTest.MissingGroups (0 ms)
+[ RUN      ] AnovaRouteTest.SingleGroup
+[       OK ] AnovaRouteTest.SingleGroup (0 ms)
+[ RUN      ] AnovaRouteTest.EmptyGroup
+[       OK ] AnovaRouteTest.EmptyGroup (0 ms)
+[ RUN      ] AnovaRouteTest.ResponseFormat
+[       OK ] AnovaRouteTest.ResponseFormat (0 ms)
+[----------] 10 tests from AnovaRouteTest (10 ms total)
+
+[----------] 1 test from CiRouteHelperTest
+[ RUN      ] CiRouteHelperTest.CiToJson
+[       OK ] CiRouteHelperTest.CiToJson (0 ms)
+[----------] 1 test from CiRouteHelperTest (0 ms total)
+
+[----------] 13 tests from CiRouteTest
+[ RUN      ] CiRouteTest.CiMeanT
+[       OK ] CiRouteTest.CiMeanT (0 ms)
+[ RUN      ] CiRouteTest.CiMeanZ
+[       OK ] CiRouteTest.CiMeanZ (0 ms)
+[ RUN      ] CiRouteTest.CiMeanWiderAt99
+[       OK ] CiRouteTest.CiMeanWiderAt99 (0 ms)
+[ RUN      ] CiRouteTest.CiPropWilson
+[       OK ] CiRouteTest.CiPropWilson (0 ms)
+[ RUN      ] CiRouteTest.CiDiffPooled
+[       OK ] CiRouteTest.CiDiffPooled (0 ms)
+[ RUN      ] CiRouteTest.CiDiffWelch
+[       OK ] CiRouteTest.CiDiffWelch (0 ms)
+[ RUN      ] CiRouteTest.CiVariance
+[       OK ] CiRouteTest.CiVariance (0 ms)
+[ RUN      ] CiRouteTest.SampleSizeProportion
+[       OK ] CiRouteTest.SampleSizeProportion (0 ms)
+[ RUN      ] CiRouteTest.SampleSizeMean
+[       OK ] CiRouteTest.SampleSizeMean (0 ms)
+[ RUN      ] CiRouteTest.MissingData
+[       OK ] CiRouteTest.MissingData (0 ms)
+[ RUN      ] CiRouteTest.PropMissingFields
+[       OK ] CiRouteTest.PropMissingFields (0 ms)
+[ RUN      ] CiRouteTest.SampleSizeMissingMoe
+[       OK ] CiRouteTest.SampleSizeMissingMoe (0 ms)
+[ RUN      ] CiRouteTest.SampleSizeMeanMissingSigma
+[       OK ] CiRouteTest.SampleSizeMeanMissingSigma (0 ms)
+[----------] 13 tests from CiRouteTest (0 ms total)
+
+[----------] 10 tests from CorrRouteTest
+[ RUN      ] CorrRouteTest.PearsonPerfect
+[       OK ] CorrRouteTest.PearsonPerfect (0 ms)
+[ RUN      ] CorrRouteTest.PearsonNegative
+[       OK ] CorrRouteTest.PearsonNegative (0 ms)
+[ RUN      ] CorrRouteTest.SpearmanPerfect
+[       OK ] CorrRouteTest.SpearmanPerfect (0 ms)
+[ RUN      ] CorrRouteTest.SpearmanNegative
+[       OK ] CorrRouteTest.SpearmanNegative (0 ms)
+[ RUN      ] CorrRouteTest.KendallPerfect
+[       OK ] CorrRouteTest.KendallPerfect (0 ms)
+[ RUN      ] CorrRouteTest.KendallNegative
+[       OK ] CorrRouteTest.KendallNegative (0 ms)
+[ RUN      ] CorrRouteTest.CovSample
+[       OK ] CorrRouteTest.CovSample (0 ms)
+[ RUN      ] CorrRouteTest.CovPopulation
+[       OK ] CorrRouteTest.CovPopulation (0 ms)
+[ RUN      ] CorrRouteTest.MissingTwoSampleData
+[       OK ] CorrRouteTest.MissingTwoSampleData (0 ms)
+[ RUN      ] CorrRouteTest.PopulationFlag
+[       OK ] CorrRouteTest.PopulationFlag (0 ms)
+[----------] 10 tests from CorrRouteTest (0 ms total)
+
+[----------] 14 tests from CsvReaderTest
+[ RUN      ] CsvReaderTest.BasicCsv
+[       OK ] CsvReaderTest.BasicCsv (0 ms)
+[ RUN      ] CsvReaderTest.QuotedFields
+[       OK ] CsvReaderTest.QuotedFields (0 ms)
+[ RUN      ] CsvReaderTest.MissingValues
+[       OK ] CsvReaderTest.MissingValues (0 ms)
+[ RUN      ] CsvReaderTest.GetCleanData
+[       OK ] CsvReaderTest.GetCleanData (0 ms)
+[ RUN      ] CsvReaderTest.FailOnNa
+[       OK ] CsvReaderTest.FailOnNa (0 ms)
+[ RUN      ] CsvReaderTest.TsvAutoDetect
+[       OK ] CsvReaderTest.TsvAutoDetect (0 ms)
+[ RUN      ] CsvReaderTest.WindowsCRLF
+[       OK ] CsvReaderTest.WindowsCRLF (0 ms)
+[ RUN      ] CsvReaderTest.Utf8Bom
+[       OK ] CsvReaderTest.Utf8Bom (0 ms)
+[ RUN      ] CsvReaderTest.NoHeaderAutoDetect
+[       OK ] CsvReaderTest.NoHeaderAutoDetect (0 ms)
+[ RUN      ] CsvReaderTest.ColByName
+[       OK ] CsvReaderTest.ColByName (0 ms)
+[ RUN      ] CsvReaderTest.ColByNumber
+[       OK ] CsvReaderTest.ColByNumber (0 ms)
+[ RUN      ] CsvReaderTest.ColNotFound
+[       OK ] CsvReaderTest.ColNotFound (0 ms)
+[ RUN      ] CsvReaderTest.EmptyInput
+[       OK ] CsvReaderTest.EmptyInput (0 ms)
+[ RUN      ] CsvReaderTest.TrailingComma
+[       OK ] CsvReaderTest.TrailingComma (0 ms)
+[----------] 14 tests from CsvReaderTest (0 ms total)
+
+[----------] 30 tests from DescRouteTest
+[ RUN      ] DescRouteTest.Mean
+[       OK ] DescRouteTest.Mean (0 ms)
+[ RUN      ] DescRouteTest.Median
+[       OK ] DescRouteTest.Median (0 ms)
+[ RUN      ] DescRouteTest.SdSample
+[       OK ] DescRouteTest.SdSample (0 ms)
+[ RUN      ] DescRouteTest.SdPopulation
+[       OK ] DescRouteTest.SdPopulation (0 ms)
+[ RUN      ] DescRouteTest.VarSample
+[       OK ] DescRouteTest.VarSample (0 ms)
+[ RUN      ] DescRouteTest.VarPopulation
+[       OK ] DescRouteTest.VarPopulation (0 ms)
+[ RUN      ] DescRouteTest.Percentile
+[       OK ] DescRouteTest.Percentile (0 ms)
+[ RUN      ] DescRouteTest.Quartiles
+[       OK ] DescRouteTest.Quartiles (0 ms)
+[ RUN      ] DescRouteTest.Skewness
+[       OK ] DescRouteTest.Skewness (0 ms)
+[ RUN      ] DescRouteTest.Kurtosis
+[       OK ] DescRouteTest.Kurtosis (0 ms)
+[ RUN      ] DescRouteTest.GeometricMean
+[       OK ] DescRouteTest.GeometricMean (0 ms)
+[ RUN      ] DescRouteTest.HarmonicMean
+[       OK ] DescRouteTest.HarmonicMean (0 ms)
+[ RUN      ] DescRouteTest.TrimmedMean
+[       OK ] DescRouteTest.TrimmedMean (0 ms)
+[ RUN      ] DescRouteTest.Modes
+[       OK ] DescRouteTest.Modes (0 ms)
+[ RUN      ] DescRouteTest.Range
+[       OK ] DescRouteTest.Range (0 ms)
+[ RUN      ] DescRouteTest.Iqr
+[       OK ] DescRouteTest.Iqr (0 ms)
+[ RUN      ] DescRouteTest.Cv
+[       OK ] DescRouteTest.Cv (0 ms)
+[ RUN      ] DescRouteTest.FiveNumber
+[       OK ] DescRouteTest.FiveNumber (0 ms)
+[ RUN      ] DescRouteTest.FrequencyTable
+[       OK ] DescRouteTest.FrequencyTable (0 ms)
+[ RUN      ] DescRouteTest.StandardError
+[       OK ] DescRouteTest.StandardError (0 ms)
+[ RUN      ] DescRouteTest.ZScore
+[       OK ] DescRouteTest.ZScore (0 ms)
+[ RUN      ] DescRouteTest.EmptyDataError
+[       OK ] DescRouteTest.EmptyDataError (0 ms)
+[ RUN      ] DescRouteTest.DataFileConflictError
+[       OK ] DescRouteTest.DataFileConflictError (0 ms)
+[ RUN      ] DescRouteTest.PercentileMissingP
+[       OK ] DescRouteTest.PercentileMissingP (0 ms)
+[ RUN      ] DescRouteTest.PercentileInvalidP
+[       OK ] DescRouteTest.PercentileInvalidP (0 ms)
+[ RUN      ] DescRouteTest.TrimmedMeanInvalidTrim
+[       OK ] DescRouteTest.TrimmedMeanInvalidTrim (0 ms)
+[ RUN      ] DescRouteTest.PopulationFlag
+[       OK ] DescRouteTest.PopulationFlag (0 ms)
+[ RUN      ] DescRouteTest.PopulationFlagDefault
+[       OK ] DescRouteTest.PopulationFlagDefault (0 ms)
+[ RUN      ] DescRouteTest.ResponseFormat
+[       OK ] DescRouteTest.ResponseFormat (0 ms)
+[ RUN      ] DescRouteTest.ErrorResponseFormat
+[       OK ] DescRouteTest.ErrorResponseFormat (0 ms)
+[----------] 30 tests from DescRouteTest (0 ms total)
+
+[----------] 1 test from EffectRouteHelperTest
+[ RUN      ] EffectRouteHelperTest.MagnitudeToString
+[       OK ] EffectRouteHelperTest.MagnitudeToString (0 ms)
+[----------] 1 test from EffectRouteHelperTest (0 ms total)
+
+[----------] 18 tests from EffectRouteTest
+[ RUN      ] EffectRouteTest.CohensDOneSample
+[       OK ] EffectRouteTest.CohensDOneSample (0 ms)
+[ RUN      ] EffectRouteTest.CohensDOneSampleSigma
+[       OK ] EffectRouteTest.CohensDOneSampleSigma (0 ms)
+[ RUN      ] EffectRouteTest.CohensDTwoSample
+[       OK ] EffectRouteTest.CohensDTwoSample (0 ms)
+[ RUN      ] EffectRouteTest.HedgesGOneSample
+[       OK ] EffectRouteTest.HedgesGOneSample (0 ms)
+[ RUN      ] EffectRouteTest.HedgesGTwoSample
+[       OK ] EffectRouteTest.HedgesGTwoSample (0 ms)
+[ RUN      ] EffectRouteTest.GlassDelta
+[       OK ] EffectRouteTest.GlassDelta (0 ms)
+[ RUN      ] EffectRouteTest.CohensH
+[       OK ] EffectRouteTest.CohensH (0 ms)
+[ RUN      ] EffectRouteTest.CohensHSame
+[       OK ] EffectRouteTest.CohensHSame (0 ms)
+[ RUN      ] EffectRouteTest.OddsRatio
+[       OK ] EffectRouteTest.OddsRatio (0 ms)
+[ RUN      ] EffectRouteTest.RiskRatio
+[       OK ] EffectRouteTest.RiskRatio (0 ms)
+[ RUN      ] EffectRouteTest.EtaSquared
+[       OK ] EffectRouteTest.EtaSquared (0 ms)
+[ RUN      ] EffectRouteTest.OmegaSquared
+[       OK ] EffectRouteTest.OmegaSquared (0 ms)
+[ RUN      ] EffectRouteTest.InterpretCohensD
+[       OK ] EffectRouteTest.InterpretCohensD (0 ms)
+[ RUN      ] EffectRouteTest.InterpretCorrelation
+[       OK ] EffectRouteTest.InterpretCorrelation (0 ms)
+[ RUN      ] EffectRouteTest.CohensHMissingP
+[       OK ] EffectRouteTest.CohensHMissingP (0 ms)
+[ RUN      ] EffectRouteTest.OddsRatioMissingFields
+[       OK ] EffectRouteTest.OddsRatioMissingFields (0 ms)
+[ RUN      ] EffectRouteTest.EtaSquaredMissingFields
+[       OK ] EffectRouteTest.EtaSquaredMissingFields (0 ms)
+[ RUN      ] EffectRouteTest.ResponseFormat
+[       OK ] EffectRouteTest.ResponseFormat (0 ms)
+[----------] 18 tests from EffectRouteTest (0 ms total)
+
+[----------] 4 tests from ParseRequestJsonTest
+[ RUN      ] ParseRequestJsonTest.ValidJson
+[       OK ] ParseRequestJsonTest.ValidJson (0 ms)
+[ RUN      ] ParseRequestJsonTest.EmptyBody
+[       OK ] ParseRequestJsonTest.EmptyBody (0 ms)
+[ RUN      ] ParseRequestJsonTest.MalformedJson
+[       OK ] ParseRequestJsonTest.MalformedJson (0 ms)
+[ RUN      ] ParseRequestJsonTest.NotObject
+[       OK ] ParseRequestJsonTest.NotObject (0 ms)
+[----------] 4 tests from ParseRequestJsonTest (0 ms total)
+
+[----------] 5 tests from ExtractDataTest
+[ RUN      ] ExtractDataTest.ValidData
+[       OK ] ExtractDataTest.ValidData (0 ms)
+[ RUN      ] ExtractDataTest.MissingData
+[       OK ] ExtractDataTest.MissingData (0 ms)
+[ RUN      ] ExtractDataTest.DataNotArray
+[       OK ] ExtractDataTest.DataNotArray (0 ms)
+[ RUN      ] ExtractDataTest.EmptyArray
+[       OK ] ExtractDataTest.EmptyArray (0 ms)
+[ RUN      ] ExtractDataTest.NonNumericElement
+[       OK ] ExtractDataTest.NonNumericElement (0 ms)
+[----------] 5 tests from ExtractDataTest (0 ms total)
+
+[----------] 3 tests from ExtractTwoSampleTest
+[ RUN      ] ExtractTwoSampleTest.ValidData
+[       OK ] ExtractTwoSampleTest.ValidData (0 ms)
+[ RUN      ] ExtractTwoSampleTest.MissingData2
+[       OK ] ExtractTwoSampleTest.MissingData2 (0 ms)
+[ RUN      ] ExtractTwoSampleTest.EmptyData1
+[       OK ] ExtractTwoSampleTest.EmptyData1 (0 ms)
+[----------] 3 tests from ExtractTwoSampleTest (0 ms total)
+
+[----------] 2 tests from ExtractOptionsTest
+[ RUN      ] ExtractOptionsTest.WithOptions
+[       OK ] ExtractOptionsTest.WithOptions (0 ms)
+[ RUN      ] ExtractOptionsTest.WithoutOptions
+[       OK ] ExtractOptionsTest.WithoutOptions (0 ms)
+[----------] 2 tests from ExtractOptionsTest (0 ms total)
+
+[----------] 3 tests from DataFileExclusiveTest
+[ RUN      ] DataFileExclusiveTest.DataOnly
+[       OK ] DataFileExclusiveTest.DataOnly (0 ms)
+[ RUN      ] DataFileExclusiveTest.FileOnly
+[       OK ] DataFileExclusiveTest.FileOnly (0 ms)
+[ RUN      ] DataFileExclusiveTest.Conflict
+[       OK ] DataFileExclusiveTest.Conflict (0 ms)
+[----------] 3 tests from DataFileExclusiveTest (0 ms total)
+
+[----------] 2 tests from ResponseTest
+[ RUN      ] ResponseTest.SuccessFormat
+[       OK ] ResponseTest.SuccessFormat (0 ms)
+[ RUN      ] ResponseTest.ErrorFormat
+[       OK ] ResponseTest.ErrorFormat (0 ms)
+[----------] 2 tests from ResponseTest (0 ms total)
+
+[----------] 3 tests from MultipleRouteHelperTest
+[ RUN      ] MultipleRouteHelperTest.ExtractPValues
+[       OK ] MultipleRouteHelperTest.ExtractPValues (0 ms)
+[ RUN      ] MultipleRouteHelperTest.ExtractPValuesMissing
+[       OK ] MultipleRouteHelperTest.ExtractPValuesMissing (0 ms)
+[ RUN      ] MultipleRouteHelperTest.ExtractPValuesEmpty
+[       OK ] MultipleRouteHelperTest.ExtractPValuesEmpty (0 ms)
+[----------] 3 tests from MultipleRouteHelperTest (0 ms total)
+
+[----------] 10 tests from MultipleRouteTest
+[ RUN      ] MultipleRouteTest.BonferroniBasic
+[       OK ] MultipleRouteTest.BonferroniBasic (0 ms)
+[ RUN      ] MultipleRouteTest.BonferroniGreaterOrEqual
+[       OK ] MultipleRouteTest.BonferroniGreaterOrEqual (0 ms)
+[ RUN      ] MultipleRouteTest.BonferroniCappedAtOne
+[       OK ] MultipleRouteTest.BonferroniCappedAtOne (0 ms)
+[ RUN      ] MultipleRouteTest.HolmBasic
+[       OK ] MultipleRouteTest.HolmBasic (0 ms)
+[ RUN      ] MultipleRouteTest.HolmGreaterOrEqual
+[       OK ] MultipleRouteTest.HolmGreaterOrEqual (0 ms)
+[ RUN      ] MultipleRouteTest.BHBasic
+[       OK ] MultipleRouteTest.BHBasic (0 ms)
+[ RUN      ] MultipleRouteTest.BHCappedAtOne
+[       OK ] MultipleRouteTest.BHCappedAtOne (0 ms)
+[ RUN      ] MultipleRouteTest.SinglePValue
+[       OK ] MultipleRouteTest.SinglePValue (0 ms)
+[ RUN      ] MultipleRouteTest.MissingPValues
+[       OK ] MultipleRouteTest.MissingPValues (0 ms)
+[ RUN      ] MultipleRouteTest.ResponseFormat
+[       OK ] MultipleRouteTest.ResponseFormat (0 ms)
+[----------] 10 tests from MultipleRouteTest (0 ms total)
+
+[----------] 5 tests from RegRouteHelperTest
+[ RUN      ] RegRouteHelperTest.SimpleResultToJson
+[       OK ] RegRouteHelperTest.SimpleResultToJson (0 ms)
+[ RUN      ] RegRouteHelperTest.MultipleResultToJson
+[       OK ] RegRouteHelperTest.MultipleResultToJson (0 ms)
+[ RUN      ] RegRouteHelperTest.DiagnosticsToJson
+[       OK ] RegRouteHelperTest.DiagnosticsToJson (0 ms)
+[ RUN      ] RegRouteHelperTest.ExtractMatrixX
+[       OK ] RegRouteHelperTest.ExtractMatrixX (0 ms)
+[ RUN      ] RegRouteHelperTest.ExtractY
+[       OK ] RegRouteHelperTest.ExtractY (0 ms)
+[----------] 5 tests from RegRouteHelperTest (0 ms total)
+
+[----------] 16 tests from RegRouteTest
+[ RUN      ] RegRouteTest.SimpleRegressionPerfect
+[       OK ] RegRouteTest.SimpleRegressionPerfect (0 ms)
+[ RUN      ] RegRouteTest.SimpleRegressionNoisy
+[       OK ] RegRouteTest.SimpleRegressionNoisy (0 ms)
+[ RUN      ] RegRouteTest.MultipleRegression
+[       OK ] RegRouteTest.MultipleRegression (0 ms)
+[ RUN      ] RegRouteTest.PredictSimple
+[       OK ] RegRouteTest.PredictSimple (0 ms)
+[ RUN      ] RegRouteTest.PredictMultiple
+[       OK ] RegRouteTest.PredictMultiple (0 ms)
+[ RUN      ] RegRouteTest.PredictionInterval
+[       OK ] RegRouteTest.PredictionInterval (0 ms)
+[ RUN      ] RegRouteTest.ConfidenceIntervalMean
+[       OK ] RegRouteTest.ConfidenceIntervalMean (0 ms)
+[ RUN      ] RegRouteTest.ResidualDiagnosticsSimple
+[       OK ] RegRouteTest.ResidualDiagnosticsSimple (0 ms)
+[ RUN      ] RegRouteTest.ResidualDiagnosticsMultiple
+[       OK ] RegRouteTest.ResidualDiagnosticsMultiple (0 ms)
+[ RUN      ] RegRouteTest.VIF
+[       OK ] RegRouteTest.VIF (0 ms)
+[ RUN      ] RegRouteTest.MissingData
+[       OK ] RegRouteTest.MissingData (0 ms)
+[ RUN      ] RegRouteTest.MissingX
+[       OK ] RegRouteTest.MissingX (0 ms)
+[ RUN      ] RegRouteTest.MissingY
+[       OK ] RegRouteTest.MissingY (0 ms)
+[ RUN      ] RegRouteTest.EmptyX
+[       OK ] RegRouteTest.EmptyX (0 ms)
+[ RUN      ] RegRouteTest.EmptyY
+[       OK ] RegRouteTest.EmptyY (0 ms)
+[ RUN      ] RegRouteTest.ResponseFormat
+[       OK ] RegRouteTest.ResponseFormat (0 ms)
+[----------] 16 tests from RegRouteTest (0 ms total)
+
+[----------] 12 tests from TestRouteHelperTest
+[ RUN      ] TestRouteHelperTest.ParseAlternativeDefault
+[       OK ] TestRouteHelperTest.ParseAlternativeDefault (0 ms)
+[ RUN      ] TestRouteHelperTest.ParseAlternativeLess
+[       OK ] TestRouteHelperTest.ParseAlternativeLess (0 ms)
+[ RUN      ] TestRouteHelperTest.ParseAlternativeGreater
+[       OK ] TestRouteHelperTest.ParseAlternativeGreater (0 ms)
+[ RUN      ] TestRouteHelperTest.ParseAlternativeUnknown
+[       OK ] TestRouteHelperTest.ParseAlternativeUnknown (0 ms)
+[ RUN      ] TestRouteHelperTest.AlternativeToString
+[       OK ] TestRouteHelperTest.AlternativeToString (0 ms)
+[ RUN      ] TestRouteHelperTest.TestResultToJsonNoDf2
+[       OK ] TestRouteHelperTest.TestResultToJsonNoDf2 (0 ms)
+[ RUN      ] TestRouteHelperTest.TestResultToJsonWithDf2
+[       OK ] TestRouteHelperTest.TestResultToJsonWithDf2 (0 ms)
+[ RUN      ] TestRouteHelperTest.ExtractGroupsValid
+[       OK ] TestRouteHelperTest.ExtractGroupsValid (0 ms)
+[ RUN      ] TestRouteHelperTest.ExtractGroupsMissingKey
+[       OK ] TestRouteHelperTest.ExtractGroupsMissingKey (0 ms)
+[ RUN      ] TestRouteHelperTest.ExtractGroupsEmpty
+[       OK ] TestRouteHelperTest.ExtractGroupsEmpty (0 ms)
+[ RUN      ] TestRouteHelperTest.ExtractGroupsInnerNotArray
+[       OK ] TestRouteHelperTest.ExtractGroupsInnerNotArray (0 ms)
+[ RUN      ] TestRouteHelperTest.ExtractGroupsNonNumber
+[       OK ] TestRouteHelperTest.ExtractGroupsNonNumber (0 ms)
+[----------] 12 tests from TestRouteHelperTest (0 ms total)
+
+[----------] 29 tests from TestRouteTest
+[ RUN      ] TestRouteTest.TTestOneSample
+[       OK ] TestRouteTest.TTestOneSample (0 ms)
+[ RUN      ] TestRouteTest.TTestTwoSample
+[       OK ] TestRouteTest.TTestTwoSample (0 ms)
+[ RUN      ] TestRouteTest.TTestPaired
+[       OK ] TestRouteTest.TTestPaired (0 ms)
+[ RUN      ] TestRouteTest.Welch
+[       OK ] TestRouteTest.Welch (0 ms)
+[ RUN      ] TestRouteTest.ZTest
+[       OK ] TestRouteTest.ZTest (0 ms)
+[ RUN      ] TestRouteTest.ZTestProportion
+[       OK ] TestRouteTest.ZTestProportion (0 ms)
+[ RUN      ] TestRouteTest.ZTestProportionTwoSample
+[       OK ] TestRouteTest.ZTestProportionTwoSample (0 ms)
+[ RUN      ] TestRouteTest.FTest
+[       OK ] TestRouteTest.FTest (0 ms)
+[ RUN      ] TestRouteTest.ShapiroWilk
+[       OK ] TestRouteTest.ShapiroWilk (0 ms)
+[ RUN      ] TestRouteTest.Lilliefors
+[       OK ] TestRouteTest.Lilliefors (0 ms)
+[ RUN      ] TestRouteTest.MannWhitneyU
+[       OK ] TestRouteTest.MannWhitneyU (0 ms)
+[ RUN      ] TestRouteTest.WilcoxonSignedRank
+[       OK ] TestRouteTest.WilcoxonSignedRank (0 ms)
+[ RUN      ] TestRouteTest.KruskalWallis
+[       OK ] TestRouteTest.KruskalWallis (0 ms)
+[ RUN      ] TestRouteTest.ChisqGof
+[       OK ] TestRouteTest.ChisqGof (0 ms)
+[ RUN      ] TestRouteTest.ChisqGofUniform
+[       OK ] TestRouteTest.ChisqGofUniform (0 ms)
+[ RUN      ] TestRouteTest.ChisqIndependence
+[       OK ] TestRouteTest.ChisqIndependence (0 ms)
+[ RUN      ] TestRouteTest.FisherExact
+[       OK ] TestRouteTest.FisherExact (0 ms)
+[ RUN      ] TestRouteTest.Levene
+[       OK ] TestRouteTest.Levene (0 ms)
+[ RUN      ] TestRouteTest.Bartlett
+[       OK ] TestRouteTest.Bartlett (0 ms)
+[ RUN      ] TestRouteTest.TTestMissingData
+[       OK ] TestRouteTest.TTestMissingData (0 ms)
+[ RUN      ] TestRouteTest.TwoSampleMissingData
+[       OK ] TestRouteTest.TwoSampleMissingData (0 ms)
+[ RUN      ] TestRouteTest.ZTestMissingSigma
+[       OK ] TestRouteTest.ZTestMissingSigma (0 ms)
+[ RUN      ] TestRouteTest.ZPropMissingFields
+[       OK ] TestRouteTest.ZPropMissingFields (0 ms)
+[ RUN      ] TestRouteTest.FisherInvalidTable
+[       OK ] TestRouteTest.FisherInvalidTable (0 ms)
+[ RUN      ] TestRouteTest.ChisqGofSizeMismatch
+[       OK ] TestRouteTest.ChisqGofSizeMismatch (0 ms)
+[ RUN      ] TestRouteTest.GroupsTooFew
+[       OK ] TestRouteTest.GroupsTooFew (0 ms)
+[ RUN      ] TestRouteTest.ShapiroTooFewData
+[       OK ] TestRouteTest.ShapiroTooFewData (0 ms)
+[ RUN      ] TestRouteTest.SuccessResponseFormat
+[       OK ] TestRouteTest.SuccessResponseFormat (0 ms)
+[ RUN      ] TestRouteTest.ErrorResponseFormat
+[       OK ] TestRouteTest.ErrorResponseFormat (0 ms)
+[----------] 29 tests from TestRouteTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 195 tests from 21 test suites ran. (18 ms total)
+[  PASSED  ] 195 tests.
