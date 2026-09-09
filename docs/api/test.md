@@ -132,7 +132,7 @@ Performs a z-test for a population mean with known standard deviation.
     "alternative": "two-sided",
     "df": null,
     "mu": 50.0,
-    "p_value": 0.5453495686787226,
+    "p_value": 0.5453496680111226,
     "sigma": 5.0,
     "statistic": 0.6047431568147652
   },
@@ -174,7 +174,7 @@ Performs a one-sample z-test for a proportion.
     "alternative": "two-sided",
     "df": null,
     "p0": 0.5,
-    "p_value": 0.10959858260917787,
+    "p_value": 0.10959858339911618,
     "statistic": 1.5999999999999992,
     "successes": 58,
     "trials": 100
@@ -218,7 +218,7 @@ Performs a two-sample z-test for comparing two proportions.
   "result": {
     "alternative": "two-sided",
     "df": null,
-    "p_value": 0.14891476288202066,
+    "p_value": 0.14891467317876558,
     "statistic": 1.443375672974065
   },
   "status": "ok"
@@ -286,7 +286,7 @@ Performs the Shapiro-Wilk test for normality.
   "result": {
     "alternative": "less",
     "df": 8.0,
-    "p_value": 0.7617647198497615,
+    "p_value": 0.7617646504806863,
     "statistic": 0.9550412701456613
   },
   "status": "ok"
@@ -317,8 +317,8 @@ Performs the Lilliefors test for normality (Kolmogorov-Smirnov with estimated pa
   "result": {
     "alternative": "greater",
     "df": 8.0,
-    "p_value": 0.07646889508057182,
-    "statistic": 0.1126878563805338
+    "p_value": 1.0,
+    "statistic": 0.11268779727420464
   },
   "status": "ok"
 }
@@ -353,7 +353,7 @@ Performs the Mann-Whitney U test for two independent samples. Uses normal approx
   "result": {
     "alternative": "two-sided",
     "df": 10.0,
-    "p_value": 0.021176602820383916,
+    "p_value": 0.027802962434649296,
     "statistic": 23.5
   },
   "status": "ok"
@@ -391,7 +391,7 @@ Performs the Wilcoxon signed-rank test. Uses normal approximation with continuit
     "alternative": "two-sided",
     "df": 6.0,
     "mu": 2.0,
-    "p_value": 0.09349243727428869,
+    "p_value": 0.09349248368983569,
     "statistic": 19.0
   },
   "status": "ok"

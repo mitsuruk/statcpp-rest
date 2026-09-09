@@ -184,23 +184,35 @@ test_that("test/shapiro: small dataset (n=3)", {
 test_that("test/lilliefors: medium dataset", {
   resp <- post_api("/api/test/lilliefors", list(data = data_medium))
   r <- nortest::lillie.test(data_medium)
-  # KS statistic: may slightly exceed TOL_STATISTIC (1e-8) due to
-  # floating-point arithmetic differences, so TOL_PVALUE (1e-6) is used
+  # Since statcpp 0.4.0 the D statistic agrees with nortest to ~1e-14.
   expect_equal(resp$result$statistic, unname(r$statistic),
-               tolerance = TOL_PVALUE)
-  # p-value approximation tables/algorithms differ significantly between implementations,
-  # so accuracy is verified by statistic agreement, and p-value is only checked for
-  # directional consistency (both significant or both non-significant)
+               tolerance = TOL_STATISTIC)
+  # This sample gives p ~ 0.61, which is outside the range the Dallal-Wilkinson
+  # approximation is published for (p <= 0.10). statcpp reports a value that
+  # indicates consistency with normality rather than an accurate p-value, so only
+  # the decision is checked here. See the p <= 0.05 case below for exact agreement.
   both_sig <- (resp$result$p_value < 0.05) == (r$p.value < 0.05)
-  expect_true(both_sig || abs(resp$result$p_value - 0.05) < 0.05)
+  expect_true(both_sig)
+})
+
+test_that("test/lilliefors: inside the published p-value range", {
+  # A clearly non-normal sample, giving p ~ 0.0024. Within p <= 0.10 statcpp's
+  # Dallal-Wilkinson approximation reproduces nortest::lillie.test exactly.
+  skewed <- c(1, 1, 1, 1, 2, 2, 3, 5, 9, 20, 45)
+  resp <- post_api("/api/test/lilliefors", list(data = skewed))
+  r <- nortest::lillie.test(skewed)
+  expect_equal(resp$result$statistic, unname(r$statistic),
+               tolerance = TOL_STATISTIC)
+  expect_equal(resp$result$p_value, r$p.value, tolerance = TOL_PVALUE)
 })
 
 # --- Mann-Whitney U test ------------------------------------------------------
-# statcpp: normal approximation, no continuity correction
+# statcpp: normal approximation with continuity correction (the `correct` option
+# defaults to true since statcpp 0.2.0, matching wilcox.test's default)
 
 test_that("test/mann-whitney: two-sided", {
   resp <- post_api("/api/test/mann-whitney", list(data1 = d1, data2 = d2))
-  r <- wilcox.test(d1, d2, exact = FALSE, correct = FALSE)
+  r <- wilcox.test(d1, d2, exact = FALSE, correct = TRUE)
   expect_equal(resp$result$statistic, unname(r$statistic), tolerance = TOL_STATISTIC)
   expect_equal(resp$result$p_value, r$p.value, tolerance = TOL_PVALUE)
 })
@@ -210,7 +222,7 @@ test_that("test/mann-whitney: less", {
     data1 = d1, data2 = d2,
     options = list(alternative = "less")
   ))
-  r <- wilcox.test(d1, d2, exact = FALSE, correct = FALSE, alternative = "less")
+  r <- wilcox.test(d1, d2, exact = FALSE, correct = TRUE, alternative = "less")
   expect_equal(resp$result$statistic, unname(r$statistic), tolerance = TOL_STATISTIC)
   expect_equal(resp$result$p_value, r$p.value, tolerance = TOL_PVALUE)
 })

@@ -4,6 +4,39 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Changed
+
+- **statcpp dependency upgraded from v0.3.0 to v0.4.0** (`cmake/statcpp.cmake`).
+  Note that the published `v0.3.0` tag pointed one commit before the v0.3.0 bug
+  fixes, so this upgrade delivers both the v0.3.0 and the v0.4.0 corrections.
+
+### Fixed
+
+- **`/api/reg/residuals`**: Cook's distance is now computed with a `(1 - h)^2`
+  denominator, matching R's `cooks.distance()`. Values grow by up to about 1.5x
+  for high-leverage points; the previous figures under-reported them.
+- **`/api/test/lilliefors`**: the p-value now uses the Dallal & Wilkinson (1986)
+  approximation. It reproduces `nortest::lillie.test` exactly for p <= 0.10.
+  Above 0.10 it indicates consistency with normality rather than an accurate
+  value. The D statistic now agrees with R to about 1e-14, where it previously
+  deviated by 3.8e-8. The documented example changed from p = 0.0765 to p = 1.0
+  against R's 0.9927.
+- **`/api/test/z`, `/api/test/z-prop`, `/api/test/z-prop2`**: upper-tail p-values
+  no longer collapse to exactly zero for |z| >= 8.30.
+
+### Documentation
+
+- Regenerated every response example in `docs/api/` from actual server output.
+  18 blocks changed, most of them stale since v0.2.0 rather than caused by this
+  upgrade.
+- `test/r_validation/`: Cook's distance is now compared directly against
+  `cooks.distance()`, Mann-Whitney uses `correct = TRUE` to match statcpp's
+  default, and Lilliefors gained a case inside the published p-value range where
+  agreement is exact. The relaxed tolerance on the Lilliefors statistic is no
+  longer needed. 239 checks, all passing.
+
 ## [0.2.0] - 2026-03-13
 
 ### Added

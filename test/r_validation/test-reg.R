@@ -109,12 +109,10 @@ test_that("reg/residuals: simple regression", {
   expect_equal(unlist(resp$result$hat_values),
                unname(hatvalues(r)), tolerance = TOL_STATISTIC)
 
-  # Cook's distance: statcpp computes (e_i/s)^2 * h_ii / (p * (1 - h_ii))
-  p <- length(coef(r))  # Number of parameters (intercept + slopes)
-  h <- unname(hatvalues(r))
-  expected_cooks <- expected_std^2 * h / (p * (1 - h))
+  # Cook's distance: since statcpp 0.3.0 the denominator is (1 - h_ii)^2, which
+  # makes it identical to R's cooks.distance().
   expect_equal(unlist(resp$result$cooks_distance),
-               expected_cooks, tolerance = TOL_STATISTIC)
+               unname(cooks.distance(r)), tolerance = TOL_STATISTIC)
 
   # Durbin-Watson statistic (manual calculation)
   res <- residuals(r)
