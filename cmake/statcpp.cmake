@@ -80,7 +80,7 @@ else()
         DESTINATION ${STATCPP_EXTRACT_DIR}
     )
 
-    # Find the extracted directory (statcpp-main/ or similar)
+    # Find the extracted directory (statcpp-<version>/, e.g. statcpp-0.8.1/)
     file(GLOB STATCPP_EXTRACTED_DIRS "${STATCPP_EXTRACT_DIR}/statcpp-*")
     list(LENGTH STATCPP_EXTRACTED_DIRS STATCPP_DIRS_COUNT)
     if(STATCPP_DIRS_COUNT EQUAL 0)

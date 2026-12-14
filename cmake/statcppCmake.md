@@ -14,8 +14,8 @@ Since statcpp is header-only, no compilation or linking is required. Only the in
 | Item | Details |
 |------|---------|
 | Install Directory | `${CMAKE_CURRENT_SOURCE_DIR}/download/statcpp/statcpp-install` |
-| Download URL | https://github.com/mitsuruk/statcpp/archive/refs/heads/main.tar.gz |
-| Version | 0.1.4 |
+| Download URL | `STATCPP_URL` (GitHub archive of tag `v${STATCPP_VERSION}`) |
+| Version | 0.8.1 (`STATCPP_VERSION`) |
 | License | MIT License |
 
 ---
@@ -41,10 +41,9 @@ This file uses `include_guard(GLOBAL)` to ensure it is only executed once, even 
 project/
 ├── cmake/
 │   ├── statcpp.cmake         # This configuration file
-│   ├── statcppCmake.md       # This document
-│   └── statcppCmake-jp.md    # Japanese version
+│   └── statcppCmake.md       # This document
 ├── download/statcpp/
-│   ├── statcpp-main.tar.gz   # Cached archive
+│   ├── statcpp-v0.8.1.tar.gz # Cached archive
 │   └── statcpp-install/      # Installed headers
 │       └── include/
 │           └── statcpp/
@@ -52,7 +51,7 @@ project/
 │               ├── basic_statistics.hpp       # Mean, median, mode, ...
 │               ├── parametric_tests.hpp       # t-test, z-test, F-test, ...
 │               ├── linear_regression.hpp      # Simple & multiple regression
-│               ├── anova.hpp                  # One-way, two-way, repeated measures
+│               ├── anova.hpp                  # One-way, two-way ANOVA, post-hoc tests
 │               ├── continuous_distributions.hpp
 │               └── ... (31 header files total)
 ├── src/
@@ -86,9 +85,9 @@ make
 ```cmake
 set(STATCPP_DOWNLOAD_DIR ${CMAKE_CURRENT_SOURCE_DIR}/download/statcpp)
 set(STATCPP_INSTALL_DIR ${STATCPP_DOWNLOAD_DIR}/statcpp-install)
-set(STATCPP_VERSION "0.1.4")
-set(STATCPP_BRANCH "main")
-set(STATCPP_URL "https://github.com/mitsuruk/statcpp/archive/refs/heads/${STATCPP_BRANCH}.tar.gz")
+set(STATCPP_VERSION "0.8.1")
+set(STATCPP_TAG "v${STATCPP_VERSION}")
+set(STATCPP_URL "https://github.com/mitsuruk/statcpp/archive/refs/tags/${STATCPP_TAG}.tar.gz")
 ```
 
 ### 2. Cache Check and Conditional Download
@@ -106,8 +105,13 @@ The cache logic works as follows:
 | Condition | Action |
 |-----------|--------|
 | `statcpp-install/include/statcpp/statcpp.hpp` exists | Skip everything (use cached) |
-| `statcpp-main.tar.gz` exists (install missing) | Skip download, extract and install |
+| `statcpp-v<ver>.tar.gz` exists (no install) | Extract and install only |
 | Nothing exists | Download from GitHub, extract and install |
+
+The cache check does not look at the version. After changing
+`STATCPP_VERSION`, delete `download/statcpp/` (see
+[Rebuild from Scratch](#rebuild-from-scratch)); otherwise the old headers stay
+in use.
 
 ### 3. Download (if needed)
 
@@ -122,7 +126,7 @@ file(DOWNLOAD
 )
 ```
 
-- Downloads the repository archive (`.tar.gz`) from GitHub
+- Downloads the archive of tag `v${STATCPP_VERSION}` (`.tar.gz`) from GitHub
 - Contains all 31 header files in `include/statcpp/`
 
 ### 4. Extract and Install
@@ -177,10 +181,10 @@ statcpp consists of 31 header files organized into modules:
 | | `parametric_tests.hpp` | t-test, z-test, F-test |
 | | `nonparametric_tests.hpp` | Wilcoxon, Mann-Whitney |
 | | `effect_size.hpp` | Cohen's d, Hedges' g |
-| | `resampling.hpp` | Bootstrap, jackknife, permutation |
+| | `resampling.hpp` | Bootstrap (percentile, BCa), permutation tests |
 | | `power_analysis.hpp` | Sample size & power calculations |
 | **Modeling** | `linear_regression.hpp` | Simple & multiple regression |
-| | `anova.hpp` | One-way, two-way, repeated measures ANOVA |
+| | `anova.hpp` | One-way, two-way ANOVA, post-hoc tests |
 | | `glm.hpp` | Logistic regression, GLMs |
 | | `model_selection.hpp` | AIC, BIC, cross-validation |
 | **Applied** | `clustering.hpp` | K-means, hierarchical clustering |
@@ -206,8 +210,8 @@ statcpp consists of 31 header files organized into modules:
 | 390 Functions | Comprehensive coverage of statistical methods |
 | STL-style API | Iterator-based interface (`begin`, `end`) |
 | Projection Support | Direct struct member processing via projections |
-| R-verified | 167 numerical checks validated against R 4.4.2 |
-| 758 Unit Tests | Tested with Google Test framework |
+| R-verified | 227 checks against R 4.4.2 (all 325 R-comparable functions) |
+| 1111 Unit Tests | Tested with Google Test framework (statcpp v0.8.1) |
 | Cross-platform | macOS, Linux |
 
 ---
@@ -367,15 +371,15 @@ statcpp::mean(first, last, projection);       // With projection
 If GitHub is unreachable, you can manually download and place the archive:
 
 ```bash
-curl -L -o download/statcpp/statcpp-main.tar.gz \
-    https://github.com/mitsuruk/statcpp/archive/refs/heads/main.tar.gz
+curl -L -o download/statcpp/statcpp-v0.8.1.tar.gz \
+    https://github.com/mitsuruk/statcpp/archive/refs/tags/v0.8.1.tar.gz
 ```
 
 Then re-run `cmake ..` and the installation will proceed from the cached archive.
 
 ### Rebuild from Scratch
 
-To force a fresh download and install:
+To force a fresh download and install, for example after changing `STATCPP_VERSION`:
 
 ```bash
 rm -rf download/statcpp

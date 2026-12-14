@@ -30,7 +30,7 @@ Tolerance policy for comparing statcpp-rest computation results against R result
 | --- | --- | --- |
 | standardized_residuals | `e_i / s` (s = residual SE) | manual: `residuals(r) / summary(r)$sigma` |
 | studentized_residuals | `e_i / (s * sqrt(1 - h_ii))` (internally studentized) | `rstandard(r)` |
-| Cook's distance | `(e_i/s)^2 * h_ii / (p * (1 - h_ii))` | manual (denominator differs from R's `cooks.distance()`) |
+| Cook's distance | `(e_i/s)^2 * h_ii / (p * (1 - h_ii)^2)` | `cooks.distance(r)` (identical since the statcpp 0.3.0 fix, shipped in v0.4.0) |
 | Tukey HSD comparison direction | 0-indexed, (earlier - later) | R uses (later - earlier). Compare by absolute value |
 
 ## Relaxed Tolerance Cases
