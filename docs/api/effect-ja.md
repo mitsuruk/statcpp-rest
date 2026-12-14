@@ -52,13 +52,13 @@ Cohen's d (標準化平均差) を計算します.
 
 ```json
 {
-  "status": "ok",
   "command": "effect.cohens-d",
   "result": {
-    "d": 1.61,
-    "type": "two-sample",
-    "interpretation": "large"
-  }
+    "d": 2.1318835653552672,
+    "interpretation": "large",
+    "type": "two-sample"
+  },
+  "status": "ok"
 }
 ```
 
@@ -298,13 +298,13 @@ Cohen's h (比率の差の逆正弦変換) を計算します.
 
 ```json
 {
-  "status": "ok",
   "command": "effect.eta-squared",
   "result": {
-    "eta_squared": 0.30,
+    "eta_squared": 0.3,
     "interpretation": "large",
-    "omega_squared": 0.20
-  }
+    "omega_squared": 0.19047619047619047
+  },
+  "status": "ok"
 }
 ```
 

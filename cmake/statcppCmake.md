@@ -5,7 +5,7 @@
 `statcpp.cmake` is a CMake configuration file that automatically downloads and configures the statcpp library.
 It uses CMake's `file(DOWNLOAD)` to download the repository archive from GitHub, with caching in the `download/` directory to avoid redundant downloads.
 
-statcpp is a modern, header-only C++17 statistics library. It provides 524 public functions across 31 modules, covering descriptive statistics, hypothesis testing, regression analysis, ANOVA, probability distributions, resampling, clustering, and more. All functions use an STL-style iterator-based API with projection support.
+statcpp is a modern, header-only C++17 statistics library. It provides 390 public functions across 31 modules, covering descriptive statistics, hypothesis testing, regression analysis, ANOVA, probability distributions, resampling, clustering, and more. All functions use an STL-style iterator-based API with projection support.
 
 Since statcpp is header-only, no compilation or linking is required. Only the include path needs to be configured.
 
@@ -203,7 +203,7 @@ statcpp consists of 31 header files organized into modules:
 |---------|-------------|
 | Header-only | No compilation or linking required |
 | C++17 | Uses modern C++17 features |
-| 524 Functions | Comprehensive coverage of statistical methods |
+| 390 Functions | Comprehensive coverage of statistical methods |
 | STL-style API | Iterator-based interface (`begin`, `end`) |
 | Projection Support | Direct struct member processing via projections |
 | R-verified | 167 numerical checks validated against R 4.4.2 |

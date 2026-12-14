@@ -38,12 +38,11 @@ Tolerance policy for comparing statcpp-rest computation results against R result
 | Endpoint | Item | Standard Tolerance | Relaxed To | Reason |
 | --- | --- | --- | --- | --- |
 | test/lilliefors | p_value (p > 0.10) | 1e-6 | direction only | The Dallal-Wilkinson approximation statcpp uses is published for p <= 0.10 only. Above that it indicates consistency with normality rather than an accurate value. Within p <= 0.10 the two agree to ~3e-15 and the standard tolerance is applied. |
-| test/shapiro (n=3) | p_value | 1e-6 | 0.1 | At minimum sample size, W-to-p conversion implementation differences are large |
 | anova/posthoc-tukey | CI width | 1e-8 | 1e-6 | Studentized Range distribution approximation precision difference (1.19e-6) |
 
 ## Test Execution Results
 
-- Total tests: 239
-- Passed: 239
+- Total tests: 243
+- Passed: 243
 - Failed: 0
 - Skipped: 0

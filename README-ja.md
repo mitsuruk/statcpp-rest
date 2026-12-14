@@ -5,8 +5,8 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://isocpp.org/)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey.svg)](https://github.com/mitsuruk/statcpp-rest/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-195-brightgreen.svg)](https://github.com/mitsuruk/statcpp-rest/actions/workflows/ci.yml)
-[![R Verified](https://img.shields.io/badge/R%20verified-237%20checks-blue.svg)](test/r_validation/)
+[![Tests](https://img.shields.io/badge/tests-197-brightgreen.svg)](https://github.com/mitsuruk/statcpp-rest/actions/workflows/ci.yml)
+[![R Verified](https://img.shields.io/badge/R%20verified-243%20checks-blue.svg)](test/r_validation/)
 [![REST API](https://img.shields.io/badge/REST%20API-62%20endpoints-orange.svg)](docs/API_REFERENCE-ja.md)
 
 > [statcpp](https://github.com/mitsuruk/statcpp) C++17 ライブラリを基盤とした, 62 の統計エンドポイントを提供する REST API サーバ.
@@ -18,7 +18,7 @@
 - 8 カテゴリ 62 の REST エンドポイント (記述統計, 仮説検定, 相関, 信頼区間, 効果量, 回帰, 分散分析, 多重検定)
 - JSON リクエスト/レスポンス形式
 - CSV ファイル入力サポート
-- R クロスバリデーション済み: 237/237 テストパス
+- R クロスバリデーション済み: 243/243 テストパス
 - 軽量シングルバイナリサーバ (cpp-httplib)
 
 ## API リファレンス
@@ -49,10 +49,10 @@
 
 | ツール | URL | 用途 | ライセンス |
 | --- | --- | --- | --- |
-| Google Test | [github.com/google/googletest](https://github.com/google/googletest) | C++ ユニットテストフレームワーク (Layer 1: 195 テスト) | BSD-3-Clause |
-| curl | [curl.se](https://curl.se/) | E2E テスト用 HTTP クライアント (Layer 2: 13 テスト) | curl (MIT 互換) |
+| Google Test | [github.com/google/googletest](https://github.com/google/googletest) | C++ ユニットテストフレームワーク (Layer 1: 197 テスト) | BSD-3-Clause |
+| curl | [curl.se](https://curl.se/) | E2E テスト用 HTTP クライアント (Layer 2: 14 テスト) | curl (MIT 互換) |
 | jq | [jqlang.github.io/jq](https://jqlang.github.io/jq/) | E2E テストの JSON アサーション | MIT |
-| R | [r-project.org](https://www.r-project.org/) | クロスバリデーション用統計計算環境 (Layer 3: 237 テスト) | GPL-2 \| GPL-3 |
+| R | [r-project.org](https://www.r-project.org/) | クロスバリデーション用統計計算環境 (Layer 3: 243 テスト) | GPL-2 \| GPL-3 |
 
 ## ビルド
 
@@ -136,9 +136,9 @@ curl -X POST http://127.0.0.1:8080/api/reg/simple \
 
 | レイヤー | ツール | テスト数 | 目的 |
 | --- | --- | --- | --- |
-| 1. ユニットテスト | Google Test (C++) | 195 | JSON パース, CSV リーダー, ルートハンドラのロジック検証 |
-| 2. E2E テスト | curl + jq (Bash) | 13 | HTTP ステータスコード, エンドポイント到達性, エラーレスポンス |
-| 3. R バリデーション | testthat (R) | 237 | R の統計関数との数値的正確性の照合 |
+| 1. ユニットテスト | Google Test (C++) | 197 | JSON パース, CSV リーダー, ルートハンドラのロジック検証 |
+| 2. E2E テスト | curl + jq (Bash) | 14 | HTTP ステータスコード, エンドポイント到達性, エラーレスポンス |
+| 3. R バリデーション | testthat (R) | 243 | R の統計関数との数値的正確性の照合 |
 
 ### Layer 1: ユニットテスト (Google Test)
 
@@ -167,9 +167,9 @@ ctest --test-dir build --output-on-failure
 ./test/e2e_test.sh [PORT]
 ```
 
-サーバの起動, 13 のスモークテスト (カテゴリごとに 1 つ + エラーケース) の実行, サーバの停止を自動で行う. デフォルトポート: 18080.
+サーバの起動, 14 のスモークテスト (カテゴリごとに 1 つ + エラーケース) の実行, サーバの停止を自動で行う. デフォルトポート: 18080.
 
-### Layer 3: R クロスバリデーション (237 テスト)
+### Layer 3: R クロスバリデーション (243 テスト)
 
 **目的:** 全 62 エンドポイントの計算結果を R の統計関数 (`t.test`, `cor.test`, `shapiro.test` 等) と照合し, 数値的な正確性を検証する. statcpp-rest が浮動小数点の許容範囲内で R と同じ値を返すことを保証する.
 

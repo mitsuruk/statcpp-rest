@@ -14,6 +14,7 @@
 #include <nlohmann/json.hpp>
 
 #include <cmath>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -219,6 +220,18 @@ TEST(TestRouteTest, ShapiroWilk) {
     EXPECT_GT(tr.p_value, 0.05);
 }
 
+/// @brief Edge case: shapiro_wilk_test at the minimum sample size (n = 3)
+///
+/// Since statcpp v0.7.0 the p-value for n = 3 is computed from the exact formula
+/// (6 / pi) * (asin(sqrt(W)) - pi / 3), so it agrees with R's shapiro.test().
+/// Reference values: shapiro.test(c(1, 2, 4)) in R 4.4.2.
+TEST(TestRouteTest, ShapiroSmallSampleMatchesR) {
+    std::vector<double> data = {1, 2, 4};
+    auto tr = statcpp::shapiro_wilk_test(data.begin(), data.end());
+    EXPECT_NEAR(tr.statistic, 0.9642857142857142, 1e-12);
+    EXPECT_NEAR(tr.p_value, 0.6368868450289632, 1e-12);
+}
+
 /// @brief Normal case for lilliefors_test
 TEST(TestRouteTest, Lilliefors) {
     auto tr = statcpp::lilliefors_test(kData1.begin(), kData1.end());
@@ -270,6 +283,16 @@ TEST(TestRouteTest, ChisqIndependence) {
     auto tr = statcpp::chisq_test_independence(table);
     EXPECT_GT(tr.statistic, 0.0);
     EXPECT_DOUBLE_EQ(tr.df, 1.0);
+}
+
+/// @brief Error case: chisq_test_independence with a row whose total is zero
+///
+/// The expected frequencies of such a row are all zero, so the statistic is undefined.
+/// Since statcpp v0.6.0 this throws instead of returning statistic 0 and p-value 1;
+/// the route reports it as an HTTP 400 error.
+TEST(TestRouteTest, ChisqIndependenceZeroRowTotalThrows) {
+    std::vector<std::vector<double>> table = {{0, 0}, {1, 2}};
+    EXPECT_THROW(statcpp::chisq_test_independence(table), std::invalid_argument);
 }
 
 /// @brief Normal case for fisher_exact_test

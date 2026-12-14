@@ -31,10 +31,10 @@ Computes the confidence interval for the population mean. Uses the t-distributio
   "command": "ci.mean",
   "result": {
     "confidence_level": 0.95,
-    "lower": 22.62153445730465,
+    "lower": 22.621534457304648,
     "method": "t",
     "point_estimate": 25.833333333333332,
-    "upper": 29.045132209362013
+    "upper": 29.045132209362016
   },
   "status": "ok"
 }
@@ -53,16 +53,16 @@ Computes the confidence interval for the population mean. Uses the t-distributio
 
 ```json
 {
-  "status": "ok",
   "command": "ci.mean",
   "result": {
-    "lower": 23.43,
-    "upper": 28.24,
-    "point_estimate": 25.83,
     "confidence_level": 0.95,
+    "lower": 23.432877493220023,
     "method": "z",
-    "sigma": 3.0
-  }
+    "point_estimate": 25.833333333333332,
+    "sigma": 3.0,
+    "upper": 28.23378917344664
+  },
+  "status": "ok"
 }
 ```
 
@@ -137,10 +137,10 @@ Computes the confidence interval for the difference between two population means
   "command": "ci.diff",
   "result": {
     "confidence_level": 0.95,
-    "lower": 1.7689782047957867,
+    "lower": 1.768978204505066,
     "method": "pooled",
     "point_estimate": 5.600000000000001,
-    "upper": 9.431021795204217
+    "upper": 9.431021795494937
   },
   "status": "ok"
 }
@@ -174,9 +174,9 @@ Computes the confidence interval for the population variance using the chi-squar
   "command": "ci.var",
   "result": {
     "confidence_level": 0.95,
-    "lower": 3.6495870684823237,
+    "lower": 3.6495870684548724,
     "point_estimate": 9.366666666666667,
-    "upper": 56.34345402956667
+    "upper": 56.34345402957338
   },
   "status": "ok"
 }

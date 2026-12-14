@@ -275,6 +275,12 @@ status="${result%%|*}"
 body="${result#*|}"
 check "Empty data → 400" "400" "$status" "$body" ".status" "error"
 
+# Contingency table with a zero row total (statistic undefined) -> 400
+result=$(post "/api/test/chisq-independence" '{"table":[[0,0],[1,2]]}')
+status="${result%%|*}"
+body="${result#*|}"
+check "Chi-squared zero row total → 400" "400" "$status" "$body" ".status" "error"
+
 # ---------------------------------------------------------------------------
 # Results
 # ---------------------------------------------------------------------------

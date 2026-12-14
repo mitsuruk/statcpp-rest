@@ -8,6 +8,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **statcpp dependency upgraded from v0.4.0 to v0.8.1** (`cmake/statcpp.cmake`).
+  No statcpp-rest source change was needed: the server and the tests build with
+  the same single warning as before, and all unit, E2E and R validation tests
+  pass unchanged. Results for ordinary input differ only in trailing digits
+  (about the 10th significant digit or later), from the more accurate t, F,
+  chi-squared and studentized range distributions of statcpp 0.7.0 and 0.8.0.
+- **CI tests the pinned statcpp**: `ci.yml` checked out the head of statcpp's
+  default branch, not the version in `cmake/statcpp.cmake`. It now checks out
+  `ref: v0.8.1`. Update both places when statcpp is upgraded.
+- **`/api/test/chisq-independence`**: a table with a row or column total of 0
+  now returns HTTP 400 ("a row has a zero total"). It returned statistic 0 and
+  p = 1, which was wrong because the degrees of freedom counted the empty row.
+- **`/api/corr/kendall`**: data in which every value of a variable is tied now
+  returns HTTP 400 ("all values are tied in one or both variables") instead of
+  tau = 0. The coefficient is undefined there; R's `cor()` returns `NA`.
+- **`/api/test/t`, `/api/test/welch`**: the error for constant data now reads
+  "zero variance (data are essentially constant)". The status is still 400.
+  Data that is constant up to rounding is now rejected too, following the
+  criterion of R's `t.test()`.
 - **statcpp dependency upgraded from v0.3.0 to v0.4.0** (`cmake/statcpp.cmake`).
   Note that the published `v0.3.0` tag pointed one commit before the v0.3.0 bug
   fixes, so this upgrade delivers both the v0.3.0 and the v0.4.0 corrections.
@@ -25,9 +44,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   against R's 0.9927.
 - **`/api/test/z`, `/api/test/z-prop`, `/api/test/z-prop2`**: upper-tail p-values
   no longer collapse to exactly zero for |z| >= 8.30.
+- **`/api/test/shapiro`** for n = 3, 4 and 5: the p-value (and W for n = 4, 5)
+  now matches R's `shapiro.test()`. For `[1, 2, 4]` it changed from 0.7547 to
+  0.6369, R's value.
+- **`/api/test/t`** for nearly constant data: the mean is computed with R's
+  refinement pass, so t agrees with R. For `[5, 5, 5, 5, 5.000000000001]` and
+  mu = 5 it changed from 1.0036 to 0.9991, R's value.
+- **`/api/reg/simple`** for an exact fit: `f_p_value` is now 0 instead of `null`
+  (R reports F of about 5e32, so p is 0 to double precision).
 
 ### Documentation
 
+- Regenerated the response examples in `docs/api/` (en/ja) from the v0.8.1
+  server: 30 blocks changed in trailing digits through the statcpp upgrade, and
+  8 blocks were stale regardless of the version (rounded values in `ci/mean`
+  z-method and `effect/eta-squared`, and wrong values in `effect/cohens-d`
+  two-sample, 1.61 -> 2.13, and `reg/predict` multiple, 41.32 -> 41.57). All 144
+  response blocks now match the server.
+- Tests: Google Test 195 -> 197 (`ShapiroSmallSampleMatchesR`,
+  `ChisqIndependenceZeroRowTotalThrows`), E2E 13 -> 14 (chi-squared zero row
+  total returns 400), R validation 239 -> 243 checks (Shapiro-Wilk for n = 4
+  and 5; the relaxed p-value tolerance for n = 3 is no longer needed). The
+  README test counts, which still said 237 R checks, are updated.
+- `cmake/statcpp.cmake`, `cmake/statcppCmake.md`: statcpp has 390 public
+  functions (was given as 524).
 - Regenerated every response example in `docs/api/` from actual server output.
   18 blocks changed, most of them stale since v0.2.0 rather than caused by this
   upgrade.

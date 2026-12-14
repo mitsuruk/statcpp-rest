@@ -175,8 +175,24 @@ test_that("test/shapiro: small dataset (n=3)", {
   resp <- post_api("/api/test/shapiro", list(data = data_small))
   r <- shapiro.test(data_small)
   expect_equal(resp$result$statistic, unname(r$statistic), tolerance = TOL_STATISTIC)
-  # For n=3, conversion accuracy from W statistic to p-value varies between implementations, so tolerance is relaxed
-  expect_equal(resp$result$p_value, r$p.value, tolerance = 0.1)
+  # statcpp v0.7.0+ uses the exact p-value formula for n = 3, as R does
+  expect_equal(resp$result$p_value, r$p.value, tolerance = TOL_PVALUE)
+})
+
+test_that("test/shapiro: small dataset (n=4)", {
+  x <- c(1, 2, 4, 7)
+  resp <- post_api("/api/test/shapiro", list(data = x))
+  r <- shapiro.test(x)
+  expect_equal(resp$result$statistic, unname(r$statistic), tolerance = TOL_STATISTIC)
+  expect_equal(resp$result$p_value, r$p.value, tolerance = TOL_PVALUE)
+})
+
+test_that("test/shapiro: small dataset (n=5)", {
+  x <- c(1, 2, 4, 7, 11)
+  resp <- post_api("/api/test/shapiro", list(data = x))
+  r <- shapiro.test(x)
+  expect_equal(resp$result$statistic, unname(r$statistic), tolerance = TOL_STATISTIC)
+  expect_equal(resp$result$p_value, r$p.value, tolerance = TOL_PVALUE)
 })
 
 # --- Lilliefors test ----------------------------------------------------------

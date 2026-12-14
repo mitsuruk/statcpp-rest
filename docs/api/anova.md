@@ -32,7 +32,7 @@ Performs a one-way (single-factor) ANOVA.
       "df": 2.0,
       "f_statistic": 31.965714285714302,
       "ms": 186.46666666666675,
-      "p_value": 1.5579662728359978e-05,
+      "p_value": 1.5579662728308746e-05,
       "source": "Between Groups",
       "ss": 372.9333333333335
     },
@@ -102,35 +102,35 @@ Performs Tukey's Honestly Significant Difference (HSD) post-hoc test.
       {
         "group1": 0,
         "group2": 1,
-        "lower": 1.524770949928616,
+        "lower": 1.524770949928537,
         "mean_diff": 5.600000000000001,
         "p_value": 0.008390270659150323,
         "se": 1.0801234497346435,
         "significant": true,
         "statistic": 5.184592558726289,
-        "upper": 9.675229050071387
+        "upper": 9.675229050071465
       },
       {
         "group1": 0,
         "group2": 2,
-        "lower": -10.675229050071387,
+        "lower": -10.675229050071465,
         "mean_diff": -6.600000000000001,
         "p_value": 0.002642578237986526,
         "se": 1.0801234497346435,
         "significant": true,
         "statistic": 6.1104126584988405,
-        "upper": -2.524770949928616
+        "upper": -2.524770949928537
       },
       {
         "group1": 1,
         "group2": 2,
-        "lower": -16.27522905007139,
+        "lower": -16.275229050071466,
         "mean_diff": -12.200000000000003,
         "p_value": 1.061067315710762e-05,
         "se": 1.0801234497346435,
         "significant": true,
         "statistic": 11.29500521722513,
-        "upper": -8.124770949928617
+        "upper": -8.12477094992854
       }
     ],
     "df_error": 12.0,

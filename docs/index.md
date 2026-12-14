@@ -7,7 +7,7 @@ REST API server providing **62 statistical endpoints**, powered by the [statcpp]
 - 62 REST endpoints across 8 categories (descriptive statistics, hypothesis tests, correlation, confidence intervals, effect sizes, regression, ANOVA, multiple testing)
 - JSON request/response format
 - CSV file input support
-- R cross-validated: 237/237 tests passed against R 4.x
+- R cross-validated: 243/243 tests passed against R 4.x
 - Lightweight, single-binary server (cpp-httplib)
 
 ## Quick Start

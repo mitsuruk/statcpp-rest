@@ -56,7 +56,7 @@ t 検定を実行します (1 標本, 2 標本, 対応あり).
     "alternative": "two-sided",
     "df": 4.0,
     "mu": 2.0,
-    "p_value": 0.07691369672709514,
+    "p_value": 0.07691369672709515,
     "statistic": 2.3688922485914996,
     "type": "one-sample"
   },
@@ -93,7 +93,7 @@ t 検定を実行します (1 標本, 2 標本, 対応あり).
   "result": {
     "alternative": "two-sided",
     "df": 7.7111334002006,
-    "p_value": 5.8450659847109065e-05,
+    "p_value": 5.845065984721429e-05,
     "statistic": 7.902633289178096
   },
   "status": "ok"
@@ -318,7 +318,7 @@ Lilliefors 正規性検定 (推定パラメータを用いた Kolmogorov-Smirnov
     "alternative": "greater",
     "df": 8.0,
     "p_value": 1.0,
-    "statistic": 0.11268779727420464
+    "statistic": 0.11268779727420475
   },
   "status": "ok"
 }
@@ -426,7 +426,7 @@ Wilcoxon 符号順位検定を実行します. 連続性補正ありの正規近
   "result": {
     "alternative": "greater",
     "df": 2.0,
-    "p_value": 0.00727670649933243,
+    "p_value": 0.007276706499332483,
     "statistic": 9.846153846153848
   },
   "status": "ok"
@@ -497,7 +497,7 @@ Wilcoxon 符号順位検定を実行します. 連続性補正ありの正規近
   "result": {
     "alternative": "greater",
     "df": 1.0,
-    "p_value": 4.455709060402491e-05,
+    "p_value": 4.455709060405615e-05,
     "statistic": 16.666666666666668
   },
   "status": "ok"
@@ -573,8 +573,8 @@ Wilcoxon 符号順位検定を実行します. 連続性補正ありの正規近
   "result": {
     "alternative": "greater",
     "df": 2.0,
-    "p_value": 0.014559910877181448,
-    "statistic": 6.142034548944335
+    "p_value": 0.014559910877181418,
+    "statistic": 6.14203454894434
   },
   "status": "ok"
 }
@@ -608,7 +608,7 @@ Wilcoxon 符号順位検定を実行します. 連続性補正ありの正規近
   "result": {
     "alternative": "greater",
     "df": 2.0,
-    "p_value": 0.0001163637598015077,
+    "p_value": 0.00011636375980156011,
     "statistic": 18.117578826109774
   },
   "status": "ok"

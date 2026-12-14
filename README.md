@@ -5,8 +5,8 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://isocpp.org/)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey.svg)](https://github.com/mitsuruk/statcpp-rest/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-195-brightgreen.svg)](https://github.com/mitsuruk/statcpp-rest/actions/workflows/ci.yml)
-[![R Verified](https://img.shields.io/badge/R%20verified-237%20checks-blue.svg)](test/r_validation/)
+[![Tests](https://img.shields.io/badge/tests-197-brightgreen.svg)](https://github.com/mitsuruk/statcpp-rest/actions/workflows/ci.yml)
+[![R Verified](https://img.shields.io/badge/R%20verified-243%20checks-blue.svg)](test/r_validation/)
 [![REST API](https://img.shields.io/badge/REST%20API-62%20endpoints-orange.svg)](docs/API_REFERENCE.md)
 
 > REST API server providing 62 statistical endpoints, powered by the [statcpp](https://github.com/mitsuruk/statcpp) C++17 library.
@@ -18,7 +18,7 @@
 - 62 REST endpoints across 8 categories (descriptive statistics, hypothesis tests, correlation, confidence intervals, effect sizes, regression, ANOVA, multiple testing)
 - JSON request/response format
 - CSV file input support
-- R cross-validated: 237/237 tests passed against R 4.x
+- R cross-validated: 243/243 tests passed against R 4.x
 - Lightweight, single-binary server (cpp-httplib)
 
 ## API Reference
@@ -49,10 +49,10 @@ Tools used for testing only. Not linked into the server binary.
 
 | Tool | URL | Purpose | License |
 | --- | --- | --- | --- |
-| Google Test | [github.com/google/googletest](https://github.com/google/googletest) | C++ unit testing framework (Layer 1: 195 tests) | BSD-3-Clause |
-| curl | [curl.se](https://curl.se/) | HTTP client for E2E testing (Layer 2: 13 tests) | curl (MIT-style) |
+| Google Test | [github.com/google/googletest](https://github.com/google/googletest) | C++ unit testing framework (Layer 1: 197 tests) | BSD-3-Clause |
+| curl | [curl.se](https://curl.se/) | HTTP client for E2E testing (Layer 2: 14 tests) | curl (MIT-style) |
 | jq | [jqlang.github.io/jq](https://jqlang.github.io/jq/) | JSON processor for E2E test assertions | MIT |
-| R | [r-project.org](https://www.r-project.org/) | Statistical computing for cross-validation (Layer 3: 237 tests) | GPL-2 \| GPL-3 |
+| R | [r-project.org](https://www.r-project.org/) | Statistical computing for cross-validation (Layer 3: 243 tests) | GPL-2 \| GPL-3 |
 
 ## Build
 
@@ -136,9 +136,9 @@ This project has 3 layers of tests, each with a different purpose.
 
 | Layer | Tool | Tests | Purpose |
 | --- | --- | --- | --- |
-| 1. Unit Tests | Google Test (C++) | 195 | JSON parsing, CSV reader, route handler logic |
-| 2. E2E Tests | curl + jq (Bash) | 13 | HTTP status codes, endpoint reachability, error responses |
-| 3. R Validation | testthat (R) | 237 | Numerical correctness against R's statistical functions |
+| 1. Unit Tests | Google Test (C++) | 197 | JSON parsing, CSV reader, route handler logic |
+| 2. E2E Tests | curl + jq (Bash) | 14 | HTTP status codes, endpoint reachability, error responses |
+| 3. R Validation | testthat (R) | 243 | Numerical correctness against R's statistical functions |
 
 ### Layer 1: Unit Tests (Google Test)
 
@@ -167,9 +167,9 @@ ctest --test-dir build --output-on-failure
 ./test/e2e_test.sh [PORT]
 ```
 
-The script automatically starts the server, runs 13 endpoint smoke tests (1 per category + error cases), and stops the server. Default port: 18080.
+The script automatically starts the server, runs 14 endpoint smoke tests (1 per category + error cases), and stops the server. Default port: 18080.
 
-### Layer 3: R Cross-Validation (237 tests)
+### Layer 3: R Cross-Validation (243 tests)
 
 **Purpose:** Validates the numerical correctness of all 62 endpoints by comparing results against R's statistical functions (`t.test`, `cor.test`, `shapiro.test`, etc.). Ensures that statcpp-rest produces the same values as R within floating-point tolerance.
 

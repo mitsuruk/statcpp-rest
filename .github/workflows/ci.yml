@@ -35,6 +35,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: mitsuruk/statcpp
+          # Keep in sync with STATCPP_VERSION in cmake/statcpp.cmake
+          ref: v0.8.1
           path: _deps/statcpp
 
       - name: Install GoogleTest (Ubuntu)
